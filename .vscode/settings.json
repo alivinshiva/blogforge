@@ -1,0 +1,8 @@
+{
+  "files.associations": {
+    ".gitignore": "ignore"
+  },
+  "[ignore]": {
+    "editor.defaultFormatter": null
+  }
+}

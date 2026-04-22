@@ -56,6 +56,7 @@ function EditorContent() {
   const [featured, setFeatured] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [ready, setReady] = useState(false);
+  const postCreated = useRef(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -65,7 +66,6 @@ function EditorContent() {
     }
 
     if (postId) {
-      // Fetch existing post
       fetch(`/api/posts/${postId}`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
@@ -82,8 +82,8 @@ function EditorContent() {
           setReady(true);
         })
         .catch(() => setReady(true));
-    } else {
-      // Create new post
+    } else if (!postCreated.current) {
+      postCreated.current = true;
       fetch("/api/posts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
