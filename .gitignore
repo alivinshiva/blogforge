@@ -41,3 +41,4 @@ graphify-out*
 .venv/
 AGENTS.md
 public/uploads
+.next/build/chunks/\[root-of-the-server]__51225daf._.js
